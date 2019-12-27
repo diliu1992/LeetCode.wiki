@@ -1,0 +1,25 @@
+## 1.流水线上想要生产N个产品，每个产品由M个零件组成，Ai,j表示组装第i个产品的第j个零件所需要的时间。可以同时组装多个零件，但需满足：
+想要组装Aij，必须先组装Ai-1,j和Ai,j-1。完成N个产品一共需要多少时间
+### Input
+    2 4
+    10.000000 5.000000
+    4.500000 3.000000
+    4.499999 2.000000
+    2.000000 1.000000
+### Output
+    21.999999
+### 代码：
+    M, N = list(map(int, input().split()))
+    A = []
+    for _ in range(N):
+        A.append(list(map(float, input().split())))
+    dp = [[0. for _ in range(M)] for _ in range(N)]
+    dp[0][0] = A[0][0]
+    for i in range(1, N):
+        dp[i][0] = dp[i-1][0]+A[i][0]
+    for j in range(1, M):
+        dp[0][j] = dp[0][j-1]+A[0][j]
+    for i in range(1, N):
+        for j in range(1, M):
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]) + A[i][j]
+    print(dp[-1][-1])
