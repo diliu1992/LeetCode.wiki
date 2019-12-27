@@ -1,4 +1,5 @@
-## 1.流水线上想要生产N个产品，每个产品由M个零件组成，Ai,j表示组装第i个产品的第j个零件所需要的时间。可以同时组装多个零件，但需满足：
+## 1.零件组装
+流水线上想要生产N个产品，每个产品由M个零件组成，Ai,j表示组装第i个产品的第j个零件所需要的时间。可以同时组装多个零件，但需满足：
 想要组装Aij，必须先组装Ai-1,j和Ai,j-1。完成N个产品一共需要多少时间
 ### Input
     2 4
@@ -23,3 +24,21 @@
         for j in range(1, M):
             dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]) + A[i][j]
     print(dp[-1][-1])
+## 2.基站安装
+需要在N个城市安装M个基站，允许有的城市不安装基站，计算一共有多少种安装方法
+### 解题思路：
+放球问题，球同，篮同，可为空
+### Input
+    7 3
+### Output
+    8
+### 代码
+    M, N = list(map(int, input().split()))
+    dp = [[1 for _ in range(N+1)] for _ in range(M+1)]
+    for i in range(2, M+1):
+        for j in range(2, N+1):
+            if i < j:
+                dp[i][j] = dp[i][i]
+            else:
+                dp[i][j] = dp[i - j][j] + dp[i][j - 1]
+    print(dp[-1][-1] % 1000000007)
